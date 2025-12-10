@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>send data to telegram </h2>
+
+    <form action="">
+        <input type="text" id="message">
+        <button>Send</button>
+    </form>
+
+    <script>
+        const BOT_TOKEN = "8559099327:AAH8Jg2ygbn3mn2suhEgEqJKxlgJKSfxhVI";
+        const CHAT_ID ="";
+
+        document.getElementById('message').addEventListener("submit",async (e) =>{
+            e.preventDefault()
+            const message = document.getElementById('message').value;
+            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+            await fetch(url, {
+                method: "POST",
+                headers: {"Contect-Type": "application/json"},
+                body: JSON.stringify({chat_id:CHAT_ID, text:message})
+            })
+
+            alert("Send Success");
+            document.getElementById("message").value="";
+        });
+    </script>
+</body>
+
+</html>
